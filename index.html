@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="True" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"/>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Piauí City | GTA RP — Cidade viva, economia e profissões</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+<style>
+  :root{
+    --dark:#0a0a0a; --darker:#050505;
+    --accent:#38b000; --accent-dark:#008000;
+    --gray:#888; --light-gray:#aaa; --border:rgba(255,255,255,.1);
+    --primary:#2563eb;    /* azul */
+    --primary-dark:#1d4ed8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Rajdhani','Segoe UI',sans-serif}
+  body{background:var(--dark);color:#fff;line-height:1.6;overflow-x:hidden}
+  header{
+    background:rgba(0,0,0,.7);backdrop-filter:blur(10px);
+    position:fixed;width:100%;z-index:1000;padding:1rem 2rem;
+    display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)
+  }
+  .logo{display:flex;align-items:center;gap:1rem}
+  .logo img{height:50px}
+  .logo h1{font-size:1.8rem;font-weight:600;letter-spacing:2px}
+  .logo span{color:var(--accent)}
+  nav ul{display:flex;list-style:none;gap:2rem}
+  nav a{color:#fff;text-decoration:none;font-size:1.1rem;font-weight:500;letter-spacing:1px;text-transform:uppercase;transition:color .3s;position:relative}
+  nav a:hover{color:var(--accent)}
+  nav a::after{content:'';position:absolute;width:0;height:2px;bottom:-5px;left:0;background:var(--accent);transition:width .3s}
+  nav a:hover::after{width:100%}
+  .connect-btn,.discord-btn,.secondary-btn{
+    background:linear-gradient(90deg,var(--primary),var(--primary-dark));
+    color:#fff;border:none;padding:.7rem 1.5rem;font-size:1rem;font-weight:700;letter-spacing:1px;border-radius:6px;cursor:pointer;text-transform:uppercase;transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden
+  }
+  .connect-btn:hover,.discord-btn:hover,.secondary-btn:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(37,99,235,.35)}
+  .hero{
+    height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;padding:0 1rem;overflow:hidden
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background-image:url('https://i.ibb.co/KYJSwp3/BANNER1920-X1080.png');
+    background-size:cover;background-position:center;filter:brightness(.35);z-index:-1
+  }
+  .hero h2{font-size:4rem;font-weight:700;margin-bottom:1.5rem;text-transform:uppercase;letter-spacing:4px;text-shadow:0 0 10px rgba(0,0,0,.7)}
+  .hero p{font-size:1.3rem;max-width:800px;margin-bottom:2rem;color:var(--light-gray)}
+  .hero-buttons{display:flex;gap:1rem;margin-bottom:2rem}
+  .server-stats{display:flex;gap:2rem;background:rgba(0,0,0,.7);padding:1.5rem 3rem;border-radius:8px;border:1px solid var(--border);backdrop-filter:blur(10px)}
+  .stat{display:flex;flex-direction:column;align-items:center}
+  .stat-value{font-size:2.5rem;font-weight:700;color:var(--accent);text-shadow:0 0 16px green}
+  .stat-label{font-size:1rem;color:var(--light-gray);text-transform:uppercase;letter-spacing:1px}
+  .features{padding:6rem 2rem;background:var(--darker)}
+  .section-title{text-align:center;margin-bottom:4rem;position:relative}
+  .section-title h2{font-size:2.5rem;text-transform:uppercase;letter-spacing:2px;text-shadow:0 0 10px rgba(56,176,0,.2),0 0 30px rgba(56,176,0,.15)}
+  .section-title::after{content:'';position:absolute;width:80px;height:3px;background:var(--accent);bottom:-10px;left:50%;transform:translateX(-50%)}
+  .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;max-width:1200px;margin:0 auto}
+  .feature-card{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:8px;padding:2rem;transition:transform .3s,box-shadow .3s}
+  .feature-card:hover{transform:translateY(-10px);box-shadow:0 7px 20px rgba(38,255,0,.3)}
+  .feature-icon{font-size:2.5rem;color:var(--accent);margin-bottom:1rem}
+  .feature-card h3{font-size:1.5rem;margin-bottom:1rem}
+  .feature-card p{color:var(--light-gray)}
+  .gallery{padding:6rem 2rem;background:var(--dark)}
+  .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;max-width:1200px;margin:0 auto}
+  .gallery-item{position:relative;overflow:hidden;border-radius:8px;height:250px}
+  .gallery-item:hover{box-shadow:0 0 20px rgba(0,255,0,.16)}
+  .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .gallery-item:hover img{transform:scale(1.3)}
+  .gallery-item::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,255,0,.16),transparent);opacity:0;transition:opacity .3s}
+  .gallery-item:hover::after{opacity:1}
+  .ranks{padding:6rem 2rem;background:var(--darker)}
+  .ranks-container{max-width:1200px;margin:0 auto}
+  .rank-row{display:flex;justify-content:space-between;margin-bottom:1.5rem;padding:1.5rem;background:rgba(255,255,255,.05);border-radius:8px;border:1px solid var(--border);transition:transform .3s,box-shadow .3s}
+  .rank-row:hover{transform:scale(1.02);box-shadow:0 7px 20px rgba(38,255,0,.3)}
+  .rank-info{display:flex;align-items:center;gap:1.5rem}
+  .rank-info img{border-radius:20px}
+  .rank-icon{width:50px;height:50px}
+  .rank-details h3{font-size:1.5rem;margin-bottom:.5rem}
+  .rank-details p{color:var(--light-gray)}
+  .rank-requirements{display:flex;flex-direction:column;justify-content:center}
+  .rank-requirements h4{font-size:1.1rem;margin-bottom:.5rem;color:var(--accent)}
+  .rank-requirements ul{list-style:none;color:var(--light-gray)}
+  .rank-requirements li::before{content:'✓';color:var(--accent);margin-right:.5rem}
+  .rules{padding:6rem 2rem;background:var(--dark)}
+  .rules-container{max-width:1000px;margin:0 auto}
+  .rule-card{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:8px;padding:2rem;margin-bottom:1.5rem}
+  .rule-card h3{font-size:1.5rem;color:var(--accent);margin-bottom:1rem;display:flex;align-items:center;gap:1rem}
+  .rule-card ul{list-style:none}
+  .rule-card li{padding:.5rem 0;border-bottom:1px solid var(--border)}
+  .rule-card li:last-child{border-bottom:none}
+  .join{padding:6rem 2rem;text-align:center;background:var(--darker);position:relative;overflow:hidden}
+  .join::before{content:'';position:absolute;inset:0;background:transparent;z-index:0}
+  .join-content{position:relative;z-index:1;max-width:800px;margin:0 auto}
+  .join h2{font-size:3rem;margin-bottom:1.5rem;text-transform:uppercase;letter-spacing:3px}
+  .join p{font-size:1.2rem;margin-bottom:2rem;color:var(--light-gray)}
+  .join-buttons{display:flex;justify-content:center;gap:1rem}
+  footer{background:var(--darker);padding:3rem 2rem;border-top:1px solid var(--border)}
+  .footer-content{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+  .footer-logo{display:flex;align-items:center;gap:1rem}
+  .footer-logo img{height:40px}
+  .footer-logo h3{font-size:1.5rem;font-weight:600;letter-spacing:2px}
+  .footer-links{display:flex;gap:1.5rem}
+  .footer-links a{color:var(--light-gray);text-decoration:none;transition:color .3s}
+  .footer-links a:hover{color:var(--accent)}
+  .copyright{text-align:center;margin-top:2rem;color:var(--gray);font-size:.9rem}
+  @media (max-width:768px){
+    header{padding:1rem}
+    .logo h1{font-size:1.5rem}
+    nav ul{display:none}
+    .hero h2{font-size:2.5rem}
+    .hero p{font-size:1.1rem}
+    .server-stats{flex-direction:column;gap:1rem;padding:1.5rem}
+    .rank-row{flex-direction:column;gap:1.5rem}
+    .footer-content{flex-direction:column;gap:2rem;text-align:center}
+    .footer-logo{justify-content:center}
+  }
+  .piaui-decoration{position:absolute;top:50%;left:-50px;transform:translateY(-50%);width:100px;height:100px;border-radius:50%;background:rgba(56,176,0,.1);z-index:-1}
+  .piaui-decoration::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:80px;height:80px;border-radius:50%;border:2px dashed var(--accent)}
+  .digital-effect{position:absolute;bottom:-50px;right:-50px;width:200px;height:200px;
+    background:
+      linear-gradient(0deg,rgba(56,176,0,.05)25%,transparent 25%)0 0,
+      linear-gradient(0deg,rgba(56,176,0,.05)25%,transparent 25%)10px 10px,
+      linear-gradient(0deg,transparent 75%,rgba(56,176,0,.05)75%)0 0,
+      linear-gradient(0deg,transparent 75%,rgba(56,176,0,.05)75%)10px 10px;
+    background-size:20px 20px;z-index:-1}
+  html{scroll-behavior:smooth}
+  .gradient-text{
+    background:linear-gradient(90deg,#38b000,#00ff95,#38b000);
+    background-size:200% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent !important;
+    animation:shine 6s linear infinite}
+  @keyframes shine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+  .connect-btn::before,.discord-btn::before,.secondary-btn::before{
+    content:"";position:absolute;top:-150%;left:-50%;width:200%;height:400%;transform:rotate(30deg);
+    background:radial-gradient(circle at center,rgba(37,99,235,.18),transparent 60%);
+    transition:transform .6s ease,opacity .6s ease;opacity:0}
+  .connect-btn:hover::before,.discord-btn:hover::before,.secondary-btn:hover::before{transform:rotate(30deg) translate(10%,10%);opacity:1}
+  .reveal{opacity:0;transform:translateY(18px) scale(.98);transition:opacity .8s ease,transform .8s ease;will-change:opacity,transform}
+  .reveal.visible{opacity:1;transform:translateY(0) scale(1)}
+  #toTop{
+    position:fixed;right:16px;bottom:16px;width:44px;height:44px;border-radius:999px;border:1px solid var(--border);
+    background:rgba(0,0,0,.6);color:#fff;cursor:pointer;display:none;align-items:center;justify-content:center;font-size:20px;z-index:1001;backdrop-filter:blur(6px);transition:transform .2s ease,box-shadow .2s ease}
+  #toTop:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(56,176,0,.25)}
+  .toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:10px 14px;border:1px solid var(--border);border-radius:6px;opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:1002}
+  .toast.show{opacity:1}
+  @media (prefers-reduced-motion:reduce){
+    .gradient-text{animation:none}
+    .reveal{transition:none}
+  }
+  .store{padding:6rem 2rem;background:var(--dark)}
+  .store-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;max-width:1200px;margin:0 auto}
+  .store-card{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:10px;padding:1.5rem;display:flex;flex-direction:column;gap:.75rem;transition:transform .3s,box-shadow .3s;position:relative}
+  .store-card:hover{transform:translateY(-8px);box-shadow:0 10px 20px rgba(38,255,0,.18)}
+  .store-icon{font-size:2rem;color:var(--accent);margin-bottom:.5rem}
+  .store-card h3{font-size:1.25rem}
+  .store-perks{list-style:none;color:var(--light-gray);margin:.25rem 0 .75rem 0}
+  .store-perks li{padding:.25rem 0 .25rem 1.2rem;position:relative}
+  .store-perks li::before{content:"✓";color:var(--accent);position:absolute;left:0}
+  .store-price{display:flex;align-items:baseline;gap:.5rem;margin:.25rem 0 1rem 0}
+  .store-price span{font-size:1.6rem;font-weight:700;color:var(--accent);text-shadow:0 0 16px green}
+  .store-price small{color:var(--light-gray)}
+  .store-note{max-width:900px;margin:1.25rem auto 0 auto;color:var(--light-gray);text-align:center;font-size:.95rem}
+  .store-toolbar{max-width:1200px;margin:0 auto 1.25rem auto;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center}
+  .store-filters{display:flex;flex-wrap:wrap;gap:.5rem}
+  .store-search input{background:rgba(255,255,255,0.06);color:#fff;border:1px solid var(--border);border-radius:6px;padding:.55rem .75rem;min-width:280px}
+  .badge{position:absolute;top:10px;right:10px;background:linear-gradient(90deg,#00c853,#38b000);color:#fff;font-size:.8rem;font-weight:700;border-radius:999px;padding:.25rem .6rem;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+  @media (max-width:768px){
+    .store-toolbar{grid-template-columns:1fr}
+    .store-search input{width:100%;min-width:0}
+  }
+  #cartBtn{
+    position:fixed;right:16px;bottom:72px;width:56px;height:56px;border-radius:999px;border:1px solid var(--border);
+    background:rgba(0,0,0,.6);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;z-index:1001;backdrop-filter:blur(6px);transition:transform .2s ease,box-shadow .2s ease}
+  #cartBtn:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(56,176,0,.25)}
+  #cartBtn span{
+    position:absolute;top:-6px;right:-6px;background:#38b000;color:#000;font-weight:700;font-size:12px;width:22px;height:22px;border-radius:999px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)}
+  #cartPanel{
+    position:fixed;right:16px;bottom:140px;width:340px;max-height:56vh;overflow:auto;background:rgba(0,0,0,.85);border:1px solid var(--border);border-radius:10px;color:#fff;box-shadow:0 10px 20px rgba(0,0,0,.35);display:none;z-index:1002}
+  #cartPanel header{display:flex;align-items:center;justify-content:space-between;padding:.8rem 1rem;border-bottom:1px solid var(--border)}
+  #cartPanel .items{padding:.5rem 1rem}
+  #cartPanel .item{display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border)}
+  #cartPanel .item:last-child{border-bottom:none}
+  #cartPanel .item .name{font-weight:600}
+  #cartPanel .item .price{color:var(--accent)}
+  #cartPanel footer{border-top:1px solid var(--border);padding:.8rem 1rem}
+  #cartPanel .total{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+  #cartPanel .actions{display:flex;gap:.5rem}
+  #cartPanel .actions .discord-btn,#cartPanel .actions .secondary-btn{flex:1}
+  @media (max-width:480px){#cartPanel{width:calc(100% - 32px);right:16px;bottom:140px}}
+</style>
+<meta name="description" content="Piauí City — cidade GTA RP com vida urbana, profissões, facções, economia dinâmica, eventos diários e interação em tempo real. Entre agora no nosso Discord!"/>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <img alt="Logo Piauí City" loading="lazy" src="https://i.ibb.co/F8MXk8d/BANNER-PIAUI-23-STUDIO.gif"/>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="#features">Recursos</a></li>
+      <li><a href="#gallery">Galeria</a></li>
+      <li><a href="#ranks">Profissões</a></li>
+      <li><a href="#rules">Regras</a></li>
+      <li><a href="#store">Loja</a></li>
+      <li><a href="#join">Junte-se a nós</a></li>
+    </ul>
+  </nav>
+  <a class="connect-btn" href="https://discord.gg/R4eMfnbsxf" target="_blank" rel="noopener noreferrer" aria-label="Conectar agora">Conectar agora</a>
+</header>
+<section class="hero">
+  <h2>Piauí <span class="gradient-text">CITY</span></h2>
+  <p>Piauí City é a sua cidade GTA RP: viva histórias únicas, escolha sua profissão, participe de eventos e interaja com jogadores de todo o Brasil. Cada decisão muda o seu destino — trabalhe, empreenda, faça alianças ou enfrente rivais em um mundo vivo e conectado.</p>
+  <div class="hero-buttons">
+    <a class="connect-btn" href="https://discord.gg/R4eMfnbsxf" target="_blank" rel="noopener noreferrer" aria-label="Junte-se ao servidor">Junte-se ao servidor</a>
+    <a class="secondary-btn" href="#features" role="button" aria-label="Saiba mais">Saiba mais</a>
+  </div>
+  <div class="server-stats">
+    <div class="stat"><div class="stat-value">128</div><div class="stat-label">Slots</div></div>
+    <div class="stat"><div class="stat-value">12</div><div class="stat-label">Jogadores ativos</div></div>
+    <div class="stat"><div class="stat-value">8</div><div class="stat-label">Jogadores online</div></div>
+    <div class="stat"><div class="stat-value">4</div><div class="stat-label">Staff</div></div>
+  </div>
+</section>
+<section id="features" class="features">
+  <div class="section-title"><h2>Recursos da Cidade</h2></div>
+  <div class="features-grid">
+    <div class="feature-card reveal"><div class="feature-icon"><i class="fa-solid fa-city"></i></div><h3>Vida urbana imersiva</h3><p>Moradias, bairros, trânsito e rotinas: a cidade reage às suas escolhas e cria histórias a cada sessão.</p></div>
+    <div class="feature-card reveal"><div class="feature-icon"><i class="fa-solid fa-briefcase"></i></div><h3>Profissões e carreiras</h3><p>Polícia, SAMU, mecânico, taxista, jornalista, advogado, empresário e muito mais.</p></div>
+    <div class="feature-card reveal"><div class="feature-icon"><i class="fa-solid fa-coins"></i></div><h3>Economia dinâmica</h3><p>Trabalhos legais, negócios próprios, leilões, mercados e oportunidades no mundo do crime.</p></div>
+    <div class="feature-card reveal"><div class="feature-icon"><i class="fa-solid fa-users"></i></div><h3>Facções e organizações</h3><p>Monte sua equipe, dispute território, crie alianças e suba no topo do cenário da cidade.</p></div>
+    <div class="feature-card reveal"><div class="feature-icon"><i class="fa-solid fa-house"></i></div><h3>Imóveis e veículos</h3><p>Compre casas, decore, adquira veículos e personalize seu estilo de vida.</p></div>
+    <div class="feature-card reveal"><div class="feature-icon"><i class="fa-solid fa-calendar-days"></i></div><h3>Eventos e operações diárias</h3><p>Corridas, festivais, campeonatos, operações policiais e ações comunitárias todos os dias.</p></div>
+  </div>
+</section>
+<section id="store" class="store">
+  <div class="section-title"><h2>Loja</h2></div>
+  <div class="store-toolbar reveal">
+    <div class="store-filters">
+      <button class="secondary-btn" data-filter="*">Todos</button>
+      <button class="secondary-btn" data-filter="vip">VIP</button>
+      <button class="secondary-btn" data-filter="imoveis">Imóveis</button>
+      <button class="secondary-btn" data-filter="veiculos">Veículos</button>
+      <button class="secondary-btn" data-filter="diamantes">Diamantes</button>
+      <button class="secondary-btn" data-filter="servicos">Serviços</button>
+    </div>
+    <div class="store-search"><input type="text" placeholder="Buscar item... (ex.: VIP, Casa, Diamantes)" aria-label="Buscar produto"/></div>
+  </div>
+  <div class="store-grid">
+    <div class="store-card reveal" data-category="vip" data-name="vip bronze" data-price="19.90">
+      <div class="store-icon"><i class="fa-solid fa-crown"></i></div><h3>VIP Bronze</h3>
+      <ul class="store-perks"><li>Salário 1.2x</li><li>Fila prioritária</li><li>Tag exclusiva no Discord</li></ul>
+      <div class="store-price"><span>R$ 19,90</span><small>/mês</small><small>≈ 20 diamantes</small></div>
+      <a class="discord-btn" href="https://discord.gg/R4eMfnbsxf" target="_blank" rel="noopener noreferrer" aria-label="Comprar VIP Bronze no Discord">Comprar no Discord</a>
+      <button class="secondary-btn add-cart-btn" aria-label="Adicionar VIP Bronze ao carrinho">Adicionar ao carrinho</button>
+    </div>
+    <div class="store-card reveal" data-category="vip" data-name="vip prata" data-price="29.90">
+      <div class="store-icon"><i class="fa-solid fa-user-shield"></i></div><h3>VIP Prata</h3>
+      <ul class="store-perks"><li>Salário 1.5x</li><li>Fila prioritária</li><li>Roupa exclusiva</li><li>Desconto em taxas</li></ul>
+      <div class="store-price"><span>R$ 29,90</span><small>/mês</small><small>≈ 30 diamantes</small></div>
+      <a class="discord-btn" href="https://discord.gg/R4eMfnbsxf" target="_blank" rel="noopener noreferrer" aria-label="Comprar VIP Prata no Discord">Comprar no Discord</a>
+      <button class="secondary-btn add-cart-btn" aria-label="Adicionar VIP Prata ao carrinho">Adicionar ao carrinho</button>
+    </div>
+    <div class="store-card reveal" data-category="vip" data-name="vip ouro" data-price="49.90">
+      <div class="badge">Mais vendido</div>
+      <div class="store-icon"><i class="fa-solid fa-gem"></i></div><h3>VIP Ouro</h3>
+      <ul class="store-perks"><li>Salário 2x</li><li>Fila ultra</li><li>Skins especiais</li><li>Bônus diário</li></ul>
+      <div class="store-price"><span>R$ 49,90</span><small>/mês</small><small>≈ 50 diamantes</small></div>
+      <a class="discord-btn" href="https://discord.gg/R4eMfnbsxf" target="_blank" rel="noopener noreferrer" aria-label="Comprar VIP Ouro no Discord">Comprar no Discord</a>
+      <button class="secondary-btn add-cart-btn" aria-label="Adicionar VIP Ouro ao carrinho">Adicionar ao carrinho</button>
+    </div>
+    <div class="store-card reveal" data-category="vip" data-name="vip diamante" data-price="79.90">
+      <div class="badge">Promo -20%</div>
+      <div class="store-icon"><i class="fa-solid fa-star"></i></div><h3>VIP Diamante</h3>
+      <ul class="store-perks"><li>Salário 2.5x</li><li>Fila ultra</li><li>Skins exclusivas</li><li>Sorteios mensais</li></ul>
+      <div class="store-price"><span>R$ 79,90</span><small>/mês</small><small>≈ 80 diamantes</small></div>
+      <a class="discord-btn" href="https://discord.gg/R4eMfnbsxf" target="_blank" rel="noopener noreferrer" aria-label="Comprar VIP Diamante no Discord">Comprar no Discord</a>
+      <button class="secondary-btn add-cart-btn" aria-label="Adicionar VIP Diamante ao carrinho">Adicionar ao carrinho</button>
+    </div>
+    <div class="store-card reveal" data-category="imoveis" data-name="casa standard" data-price="39.90">
+      <div class="store-icon"><i class="fa-solid fa-house"></i></div><h3>Casa Standard</h3>
+      <ul class="store-perks"><li>1 vaga de garagem</li><li>Armário básico</li><li>Localização residencial</li></ul>
+      <div class="store-price"><span>R$ 39,90</span><small>/único</small><small>≈ 40 diamantes</small></div>
+      <a class="discord-btn" href="https://discord.gg/R4eMfnbsxf" target="_blank" rel="noopener noreferrer" aria-label="Comprar Casa Standard no Discord">Comprar no Discord</a>
+      <button class="secondary-btn add-cart-btn" aria-label="Adicionar Casa Standard ao carrinho">Adicionar ao carrinho</button>
+    </div>
+    <div class="store-card reveal" data-category="imoveis" data-name="apartamento luxo" data-price="89.90">
+      <div class="badge">Novo</div>
+      <div class="store-icon"><i class="fa-solid fa-building"></i></div><h3>Apartamento Luxo</h3>
+      <ul class="store-perks"><li>2 vagas de garagem</li><li>Interior premium</li><li>Vista para a cidade</li></ul>
+      <div class="store-price"><span>R$ 89,90</span><small>/único</small><small>≈ 90 diamantes</small></div>
+      <a class="discord-btn" href="https://discord.gg/R4eMfnbsxf" target="_blank" rel="noopener noreferrer" aria-label="Comprar Apartamento Luxo no Discord">Comprar no Discord</a>
+      <button class="secondary-btn add-cart-btn" aria-label="Adicionar Apartamento Luxo ao carrinho">Adicionar ao carrinho</button>
+    </div>
+    <div class="store-card reveal" data-category="veiculos" data-name="veículo premium" data-price="79.90">
+      <div class="store-icon"><i class="fa-solid fa-car"></i></div><h3>Veículo Premium</h3>
+      <ul class="store-perks"><li>Veículo exclusivo</li><li>Placa personalizada (RP)</li><li>1 revisão grátis</li></ul>
+      <div class="store-price"><span>R$ 79,90</span><small>/único</small><small>≈ 80 diamantes</small></div>
+      <a class="discord-btn" href="https://discord.gg/R4eMfnbsxf" target="_blank" rel="noopener noreferrer" aria-label="Comprar Veículo Premium no Discord">Comprar no Discord</a>
+      <button class="secondary-btn add-cart-btn" aria-label="Adicionar Veículo Premium ao carrinho">Adicionar ao carrinho</button>
+    </div>
+    <div class="store-card reveal" data-category="veiculos" data-name="moto esportiva" data-price="59.90">
+      <div class="store-icon"><i class="fa-solid fa-motorcycle"></i></div><h3>Moto Esportiva</h3>
+      <ul class="store-perks"><li>Modelo esportivo</li><li>Licenciamento RP</li><li>1 revisão grátis</li></ul>
+      <div class="store-price"><span>R$ 59,90</span><small>/único</small><small>≈ 60 diamantes</small></div>
+      <a class="discord-btn" href="https://discord.gg/R4eMfnbsxf" target="_blank" rel="noopener noreferrer" aria-label="Comprar Moto Esportiva no Discord">Comprar no Discord</a>
+      <button class="secondary-btn add-cart-btn" aria-label="Adicionar Moto Esportiva ao carrinho">Adicionar ao carrinho</button>
+    </div>
+    <div class="store-card reveal" data-category="servicos" data-name="troca de nome rp" data-price="14.90">
+      <div class="store-icon"><i class="fa-solid fa-pen"></i></div><h3>Troca de Nome RP</h3>
+      <ul class="store-perks"><li>Alteração do nome do personagem</li><li>Aplicação em até 24h</li></ul>
+      <div class="store-price"><span>R$ 14,90</span><small>/único</small><small>≈ 15 diamantes</small></div>
+      <a class="discord-btn" href="https://discord.gg/R4eMfnbsxf" target="_blank" rel="noopener noreferrer" aria-label="Comprar Troca de Nome RP no Discord">Comprar no Discord</a>
+      <button class="secondary-btn add-cart-btn" aria-label="Adicionar Troca de Nome RP ao carrinho">Adicionar ao carrinho</button>
+    </div>
+    <div class="store-card reveal" data-category="servicos" data-name="placa personalizada" data-price="9.90">
+      <div class="store-icon"><i class="fa-solid fa-id-card"></i></div><h3>Placa Personalizada</h3>
+      <ul class="store-perks"><li>Personalize sua placa (RP)</li><li>Regras de formatação se aplicam</li></ul>
+      <div class="store-price"><span>R$ 9,90</span><small>/único</small><small>≈ 10 diamantes</small></div>
+      <a class="discord-btn" href="https://discord.gg/R4eMfnbsxf" target="_blank" rel="noopener noreferrer" aria-label="Comprar Placa Personalizada no Discord">Comprar no Discord</a>
+      <button class="secondary-btn add-cart-btn" aria-label="Adicionar Placa Personalizada ao carrinho">Adicionar ao carrinho</button>
+    </div>
+    <div class="store-card reveal" data-category="servicos" data-name="prioridade na fila" data-price="9.90">
+      <div class="store-icon"><i class="fa-solid fa-ticket"></i></div><h3>Prioridade na Fila</h3>
+      <ul class="store-perks"><li>Acesso prioritário ao servidor</li><li>Válida durante o período VIP</li></ul>
+      <div class="store-price"><span>R$ 9,90</span><small>/mês</small><small>≈ 10 diamantes</small></div>
+      <a class="discord-btn" href="https://discord.gg/R4eMfnbsxf" target="_blank" rel="noopener noreferrer" aria-label="Comprar Prioridade na Fila no Discord">Comprar no Discord</a>
+      <button class="secondary-btn add-cart-btn" aria-label="Adicionar Prioridade na Fila ao carrinho">Adicionar ao carrinho</button>
+    </div>
+    <div class="store-card reveal" data-category="diamantes" data-name="diamantes 25" data-price="25.00">
+      <div class="store-icon"><i class="fa-solid fa-gem"></i></div><h3>Diamantes 25</h3>
+      <ul class="store-perks"><li>Pacote de 25 diamantes</li><li>Use na cidade para itens/serviços</li><li>Entrega via Discord</li></ul>
+      <div class="store-price"><span>R$ 25,00</span><small>/único</small><small>≈ 25 diamantes</small></div>
+      <a class="discord-btn" href="https://discord.gg/R4eMfnbsxf" target="_blank" rel="noopener noreferrer">Comprar no Discord</a>
+      <button class="secondary-btn add-cart-btn">Adicionar ao carrinho</button>
+    </div>
+    <div class="store-card reveal" data-category="diamantes" data-name="diamantes 50" data-price="50.00">
+      <div class="badge">Mais vendido</div>
+      <div class="store-icon"><i class="fa-solid fa-gem"></i></div><h3>Diamantes 50</h3>
+      <ul class="store-perks"><li>Pacote de 50 diamantes</li><li>Use na cidade para itens/serviços</li><li>Entrega via Discord</li></ul>
+      <div class="store-price"><span>R$ 50,00</span><small>/único</small><small>≈ 50 diamantes</small></div>
+      <a class="discord-btn" href="https://discord.gg/R4eMfnbsxf" target="_blank" rel="noopener noreferrer">Comprar no Discord</a>
+      <button class="secondary-btn add-cart-btn">Adicionar ao carrinho</button>
+    </div>
+    <div class="store-card reveal" data-category="diamantes" data-name="diamantes 100" data-price="100.00">
+      <div class="store-icon"><i class="fa-solid fa-gem"></i></div><h3>Diamantes 100</h3>
+      <ul class="store-perks"><li>Pacote de 100 diamantes</li><li>Use na cidade para itens/serviços</li><li>Entrega via Discord</li></ul>
+      <div class="store-price"><span>R$ 100,00</span><small>/único</small><small>≈ 100 diamantes</small></div>
+      <a class="discord-btn" href="https://discord.gg/R4eMfnbsxf" target="_blank" rel="noopener noreferrer">Comprar no Discord</a>
+      <button class="secondary-btn add-cart-btn">Adicionar ao carrinho</button>
+    </div>
+    <div class="store-card reveal" data-category="diamantes" data-name="diamantes 250" data-price="250.00">
+      <div class="badge">Promo -10%</div>
+      <div class="store-icon"><i class="fa-solid fa-gem"></i></div><h3>Diamantes 250</h3>
+      <ul class="store-perks"><li>Pacote de 250 diamantes</li><li>Use na cidade para itens/serviços</li><li>Entrega via Discord</li></ul>
+      <div class="store-price"><span>R$ 250,00</span><small>/único</small><small>≈ 250 diamantes</small></div>
+      <a class="discord-btn" href="https://discord.gg/R4eMfnbsxf" target="_blank" rel="noopener noreferrer">Comprar no Discord</a>
+      <button class="secondary-btn add-cart-btn">Adicionar ao carrinho</button>
+    </div>
+    <div class="store-card reveal" data-category="diamantes" data-name="diamantes 500" data-price="500.00">
+      <div class="store-icon"><i class="fa-solid fa-gem"></i></div><h3>Diamantes 500</h3>
+      <ul class="store-perks"><li>Pacote de 500 diamantes</li><li>Use na cidade para itens/serviços</li><li>Entrega via Discord</li></ul>
+      <div class="store-price"><span>R$ 500,00</span><small>/único</small><small>≈ 500 diamantes</small></div>
+      <a class="discord-btn" href="https://discord.gg/R4eMfnbsxf" target="_blank" rel="noopener noreferrer">Comprar no Discord</a>
+      <button class="secondary-btn add-cart-btn">Adicionar ao carrinho</button>
+    </div>
+    <div class="store-card reveal" data-category="diamantes" data-name="diamantes 1000" data-price="1000.00">
+      <div class="badge">Promo -15%</div>
+      <div class="store-icon"><i class="fa-solid fa-gem"></i></div><h3>Diamantes 1000</h3>
+      <ul class="store-perks"><li>Pacote de 1000 diamantes</li><li>Use na cidade para itens/serviços</li><li>Entrega via Discord</li></ul>
+      <div class="store-price"><span>R$ 1.000,00</span><small>/único</small><small>≈ 1000 diamantes</small></div>
+      <a class="discord-btn" href="https://discord.gg/R4eMfnbsxf" target="_blank" rel="noopener noreferrer">Comprar no Discord</a>
+      <button class="secondary-btn add-cart-btn">Adicionar ao carrinho</button>
+    </div>
+  </div>
+  <p class="store-note">
+    *Todas as compras são processadas via Discord. <strong>Diamantes seguem a taxa 1:1 com o Real (1 Diamante = R$ 1,00)</strong>. Leia as regras antes de finalizar.
+  </p>
+</section>
+<section id="gallery" class="gallery">
+  <div class="section-title"><h2>Galeria</h2></div>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal"><img alt="Centro da cidade à noite" loading="lazy" src="https://i.ibb.co/F8MXk8d/BANNER-PIAUI-23-STUDIO.gif"/></div>
+    <div class="gallery-item reveal"><img alt="Evento na praça" loading="lazy" src="https://i.ibb.co/F8MXk8d/BANNER-PIAUI-23-STUDIO.gif"/></div>
+    <div class="gallery-item reveal"><img alt="Corrida de rua" loading="lazy" src="https://i.ibb.co/F8MXk8d/BANNER-PIAUI-23-STUDIO.gif"/></div>
+    <div class="gallery-item reveal"><img alt="Operação policial" loading="lazy" src="https://i.ibb.co/F8MXk8d/BANNER-PIAUI-23-STUDIO.gif"/></div>
+    <div class="gallery-item reveal"><img alt="Concessionária e veículos" loading="lazy" src="https://i.ibb.co/F8MXk8d/BANNER-PIAUI-23-STUDIO.gif"/></div>
+    <div class="gallery-item reveal"><img alt="Bairro residencial" loading="lazy" src="https://i.ibb.co/F8MXk8d/BANNER-PIAUI-23-STUDIO.gif"/></div>
+  </div>
+</section>
+<section id="ranks" class="ranks">
+  <div class="section-title"><h2>Profissões &amp; Facções</h2></div>
+  <div class="ranks-container">
+    <div class="rank-row reveal"><div class="rank-info"><img alt="Polícia" class="rank-icon" src="https://i.ibb.co/F8MXk8d/BANNER-PIAUI-23-STUDIO.gif"/><div class="rank-details"><h3>Polícia</h3><p>Patrulhamento, investigações, operações e defesa da ordem na cidade.</p></div></div><div class="rank-requirements"><h4>Requisitos</h4><ul><li>Idade mínima e whitelist</li><li>Treinamento obrigatório</li><li>Boa conduta e comunicação por voz</li></ul></div></div>
+    <div class="rank-row reveal"><div class="rank-info"><img alt="SAMU / EMS" class="rank-icon" src="https://i.ibb.co/F8MXk8d/BANNER-PIAUI-23-STUDIO.gif"/><div class="rank-details"><h3>SAMU / EMS</h3><p>Atendimento médico emergencial, resgates e suporte em grandes eventos.</p></div></div><div class="rank-requirements"><h4>Requisitos</h4><ul><li>Whitelist e capacitação básica</li><li>Conhecimento de protocolos de RP</li><li>Disponibilidade para plantões</li></ul></div></div>
+    <div class="rank-row reveal"><div class="rank-info"><img alt="Mecânicos" class="rank-icon" src="https://i.ibb.co/F8MXk8d/BANNER-PIAUI-23-STUDIO.gif"/><div class="rank-details"><h3>Mecânicos</h3><p>Reparo, customização e reboque de veículos; papel essencial na economia.</p></div></div><div class="rank-requirements"><h4>Requisitos</h4><ul><li>Cadastro na cidade</li><li>Noções de RP de atendimento</li><li>Cumprir tabela de preços</li></ul></div></div>
+    <div class="rank-row reveal"><div class="rank-info"><img alt="Táxi / Motorista de APP" class="rank-icon" src="https://i.ibb.co/F8MXk8d/BANNER-PIAUI-23-STUDIO.gif"/><div class="rank-details"><h3>Táxi / Motorista de APP</h3><p>Transporte de cidadãos e serviços sob demanda pelo mapa.</p></div></div><div class="rank-requirements"><h4>Requisitos</h4><ul><li>Carteira válida (RP)</li><li>App/rádio ativo</li><li>Aderência às leis de trânsito</li></ul></div></div>
+    <div class="rank-row reveal"><div class="rank-info"><img alt="Jornalismo / Mídia" class="rank-icon" src="https://i.ibb.co/F8MXk8d/BANNER-PIAUI-23-STUDIO.gif"/><div class="rank-details"><h3>Jornalismo / Mídia</h3><p>Cobertura de eventos, entrevistas e reportagens que movem a cidade.</p></div></div><div class="rank-requirements"><h4>Requisitos</h4><ul><li>Senso de imparcialidade</li><li>Material de gravação (RP)</li><li>Respeito às regras de gravação</li></ul></div></div>
+    <div class="rank-row reveal"><div class="rank-info"><img alt="Facções / Organizações" class="rank-icon" src="https://i.ibb.co/F8MXk8d/BANNER-PIAUI-23-STUDIO.gif"/><div class="rank-details"><h3>Facções / Organizações</h3><p>Disputa territorial, rotas, contrabando e estratégias de influência.</p></div></div><div class="rank-requirements"><h4>Requisitos</h4><ul><li>Whitelist de liderança</li><li>Regras anti-VDM/RDM/PG/MG</li><li>Planejamento e responsabilidade RP</li></ul></div></div>
+  </div>
+</section>
+<section id="rules" class="rules">
+  <div class="section-title"><h2>Regras de Roleplay</h2></div>
+  <div class="rules-container">
+    <div class="rule-card">
+      <h3><span>01</span> Comportamento geral</h3>
+      <ul><li>Respeite todos os cidadãos (sem discriminação, assédio ou discurso de ódio)</li><li>Proibido cheaters, exploits e scripts não autorizados</li><li>Nada de VDM/RDM (atropelar/matar sem motivo RP)</li><li>Sem metagaming/powergaming</li><li>Use os canais corretos e siga orientações da Staff</li></ul>
+    </div>
+    <div class="rule-card">
+      <h3><span>02</span> Padrões de função</h3>
+      <ul><li>Mantenha personagem (RP) e evite quebras desnecessárias de imersão</li><li>Uso adequado de rádio e VOIP (situações de risco pedem comunicação clara)</li><li>Respeite safezones, abordagens e rendições</li><li>Em conflitos, priorize o desenrolar da história (evite tretas OOC)</li><li>Grave provas quando necessário (reportes à Staff)</li></ul>
+    </div>
+    <div class="rule-card">
+      <h3><span>03</span> Protocolo operacional</h3>
+      <ul><li>Negócios devem seguir tabela de preços e regras de mercado</li><li>Proibido dupe/bug de itens e vantagens ilícitas</li><li>Respeite contratos, aluguéis e transações RP</li><li>Veículos/armas devem seguir registros e licenças da cidade (RP)</li><li>Denuncie golpes e práticas anti-RP à Staff</li></ul>
+    </div>
+  </div>
+</section>
+<section id="join" class="join">
+  <div class="join-content">
+    <h2>Junte-se a nós</h2>
+    <p>Conecte-se agora e comece sua jornada — de iniciante nas ruas a uma verdadeira lenda da cidade. Participe de eventos, operações e interações com múltiplos jogadores online em tempo real.</p>
+    <div class="join-buttons">
+      <a class="connect-btn" href="https://discord.gg/R4eMfnbsxf" target="_blank" rel="noopener noreferrer" aria-label="Conectar ao servidor">Conectar ao servidor</a>
+      <a class="discord-btn" href="https://discord.gg/R4eMfnbsxf" target="_blank" rel="noopener noreferrer" aria-label="Junte-se ao Discord">Junte-se ao Discord</a>
+      <button class="secondary-btn" id="copyDiscord">Copiar link do Discord</button>
+    </div>
+    <div style="margin-top:24px; display:flex; justify-content:center;">
+      <iframe loading="lazy" allowtransparency="true" width="350" height="450"
+        sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
+        src="https://discord.com/widget?id=1321601104152236103&theme=dark"></iframe>
+    </div>
+  </div>
+  <div class="piaui-decoration"></div>
+  <div class="digital-effect"></div>
+</section>
+<footer>
+  <div class="footer-content">
+    <div class="footer-logo">
+      <img alt="Logo Piauí City" loading="lazy" src="https://i.ibb.co/F8MXk8d/BANNER-PIAUI-23-STUDIO.gif"/>
+    </div>
+    <div class="footer-links">
+      <a href="#">Suporte</a>
+      <a href="#">Doação</a>
+      <a href="#">Contato</a>
+    </div>
+  </div>
+  <div class="copyright">
+    <p>© 2025 Piauí City RP. Todos os direitos reservados. Não afiliado à Rockstar Games ou Take-Two Interactive.</p>
+  </div>
+</footer>
+<button id="toTop" aria-label="Voltar ao topo">↑</button>
+<script>
+(function(){
+  const DISCORD_URL = "https://discord.gg/R4eMfnbsxf";
+  document.querySelectorAll('a.connect-btn, a.discord-btn').forEach(a => { a.href = DISCORD_URL; });
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  const toTop = document.getElementById('toTop');
+  const onScroll = () => { toTop.style.display = (window.scrollY > 400) ? 'flex' : 'none'; };
+  window.addEventListener('scroll', onScroll);
+  toTop?.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+  const showToast = (msg) => {
+    let t = document.querySelector('.toast');
+    if(!t){ t=document.createElement('div'); t.className='toast'; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1400);
+  };
+  document.getElementById('copyDiscord')?.addEventListener('click', async ()=>{
+    try{
+      await navigator.clipboard.writeText(DISCORD_URL);
+      showToast('Link do Discord copiado!');
+    }catch(e){
+      showToast('Não foi possível copiar.');
+    }
+  });
+})();
+</script>
+<script>
+(function(){
+  const grid = document.querySelector('#store .store-grid');
+  const buttons = document.querySelectorAll('.store-filters [data-filter]');
+  const input = document.querySelector('.store-search input');
+  const applyFilter = () => {
+    const term = (input?.value || '').toLowerCase().trim();
+    const activeBtn = document.querySelector('.store-filters .active');
+    const category = activeBtn ? activeBtn.dataset.filter : '*';
+    grid.querySelectorAll('.store-card').forEach(card=>{
+      const name = (card.dataset.name || '').toLowerCase();
+      const matchesTerm = !term || name.includes(term);
+      const matchesCat = category === '*' || card.dataset.category === category;
+      card.style.display = (matchesTerm && matchesCat) ? '' : 'none';
+    });
+  };
+  buttons.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      buttons.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilter();
+    });
+  });
+  input?.addEventListener('input', applyFilter);
+  buttons[0]?.classList.add('active');
+  applyFilter();
+})();
+</script>
+<button id="cartBtn" aria-label="Abrir carrinho"><i class="fa-solid fa-shopping-cart"></i><span>0</span></button>
+<div id="cartPanel">
+  <header>
+    <strong>Seu carrinho</strong>
+    <button class="secondary-btn" aria-label="Fechar carrinho">Fechar</button>
+  </header>
+  <div class="items"></div>
+  <footer>
+    <div class="total"><span>Total:</span><strong id="cartTotal">R$ 0,00</strong></div>
+    <div class="actions">
+      <button class="secondary-btn" id="copyOrder">Copiar pedido</button>
+      <a class="discord-btn" id="goDiscord" href="https://discord.gg/R4eMfnbsxf" target="_blank" rel="noopener noreferrer">Ir ao Discord</a>
+    </div>
+  </footer>
+</div>
+<script>
+(function(){
+  const money = (n)=> n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  const DISCORD_URL = (document.querySelector('.discord-btn')?.href) || '#';
+  const cart = [];
+  const cartBtn = document.getElementById('cartBtn');
+  const cartCount = cartBtn.querySelector('span');
+  const panel = document.getElementById('cartPanel');
+  const itemsWrap = panel.querySelector('.items');
+  const totalEl = document.getElementById('cartTotal');
+  const copyOrder = document.getElementById('copyOrder');
+  const goDiscord = document.getElementById('goDiscord');
+  goDiscord.href = DISCORD_URL;
+  const openPanel = ()=> panel.style.display = 'block';
+  const closePanel = ()=> panel.style.display = 'none';
+  cartBtn.addEventListener('click', ()=> panel.style.display==='block'?closePanel():openPanel());
+  panel.querySelector('header button').addEventListener('click', closePanel);
+  const getTotal = ()=> cart.reduce((acc,it)=> acc + it.price, 0);
+  const update = ()=>{
+    itemsWrap.innerHTML = '';
+    cart.forEach((it,idx)=>{
+      const row = document.createElement('div'); row.className='item';
+      const name = document.createElement('div'); name.className='name'; name.textContent = it.name;
+      const right = document.createElement('div'); right.style.display='flex'; right.style.alignItems='center'; right.style.gap='.5rem';
+      const price = document.createElement('div'); price.className='price'; price.textContent = money(it.price);
+      const del = document.createElement('button'); del.className='secondary-btn'; del.textContent='Remover';
+      del.addEventListener('click', ()=>{ cart.splice(idx,1); update(); });
+      right.append(price,del); row.append(name,right); itemsWrap.append(row);
+    });
+    const total = getTotal();
+    cartCount.textContent = cart.length;
+    totalEl.textContent = `${money(total)} (≈ ${Math.round(total)} diamantes)`;
+  };
+  document.querySelectorAll('.add-cart-btn').forEach(btn=>{
+    btn.addEventListener('click', e=>{
+      const card = e.currentTarget.closest('.store-card');
+      const name = card.querySelector('h3')?.textContent.trim() || 'Item';
+      const price = parseFloat(card.dataset.price || '0');
+      cart.push({name,price});
+      update();
+      let t = document.querySelector('.toast'); if(!t){ t=document.createElement('div'); t.className='toast'; document.body.appendChild(t); }
+      t.textContent = 'Item adicionado ao carrinho!'; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1200);
+    });
+  });
+  copyOrder.addEventListener('click', async ()=>{
+    if(!cart.length) return;
+    const total = getTotal();
+    const linhas = cart.map(it=> `• ${it.name} — ${money(it.price)}`);
+    const txt = [
+      'Pedido de compra - Piauí City',
+      ...linhas,
+      `Total: ${money(total)} (≈ ${Math.round(total)} diamantes)`,
+      'Cotação da loja: 1 Diamante = R$ 1,00',
+      `Discord: ${DISCORD_URL}`
+    ].join('\n');
+    try{
+      await navigator.clipboard.writeText(txt);
+      let t = document.querySelector('.toast'); if(!t){ t=document.createElement('div'); t.className='toast'; document.body.appendChild(t); }
+      t.textContent = 'Pedido copiado! Cole no canal de compras do Discord.'; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1400);
+    }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
